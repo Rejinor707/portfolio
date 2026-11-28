@@ -58,3 +58,84 @@ body {
   .reveal { opacity: 1; transform: none; transition: none; }
   .caret::after { animation: none; }
 }
+
+/* stagger: children of .reveal start with a per-item delay */
+.reveal { transition-delay: var(--d, 0ms); }
+
+/* ---------- animations ---------- */
+
+/* hero entrance: children fade up in sequence */
+.fade-up {
+  animation: fadeUp 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* gentle float for the profile card */
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+
+/* slow pulsing glow */
+.glow-pulse {
+  animation: glowPulse 7s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  50% { opacity: 0.55; scale: 1.1; }
+}
+
+/* infinite tech marquee */
+.marquee {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* cursor-following spotlight on cards */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(62 230 168 / 0.09), transparent 45%);
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* timeline dot ping */
+.ping::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 2px solid var(--color-accent);
+  animation: ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes ping {
+  75%, 100% { transform: scale(2.4); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up, .float, .glow-pulse, .marquee-track, .ping::after { animation: none; }
+}

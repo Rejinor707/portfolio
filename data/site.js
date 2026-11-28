@@ -4,13 +4,14 @@ export const profile = {
   name: "Rejin O R",
   initials: "RO",
   role: "Senior Full Stack Developer",
+  // Titles the hero cycles through with the typing animation (first one shows first).
+  typedRoles: ["Senior Full Stack Developer", "BigCommerce Specialist", "SaaS Platform Builder", "React · FastAPI · Django"],
   tagline: "BigCommerce & SaaS · React · FastAPI · Django",
   location: "Kalpetta, Kerala, India",
   remote: "Open to remote",
   email: "rejinor707@gmail.com",
   phone: "+91 8139063707",
   linkedin: "https://linkedin.com/in/rejin-o-r",
-
   github: "https://github.com/Rejinor707",
   // TODO: put your photo in /public (e.g. public/profile.jpg) and set "/profile.jpg"
   photo: "",

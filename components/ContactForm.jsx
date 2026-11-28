@@ -39,7 +39,7 @@ export default function ContactForm({ email }) {
     "w-full rounded-md border border-line bg-bg px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 outline-none transition-colors focus:border-accent";
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4 rounded-xl border border-line bg-panel p-6">
+    <form onSubmit={onSubmit} className="space-y-4 rounded-xl border border-line bg-panel p-5 sm:p-6">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
           <span className="mb-1.5 block font-mono text-xs text-muted">name</span>
@@ -58,7 +58,7 @@ export default function ContactForm({ email }) {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-bg transition-opacity hover:opacity-90 disabled:opacity-60"
+          className="w-full rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-bg shadow-lg shadow-accent/20 transition-all hover:-translate-y-0.5 hover:shadow-accent/40 disabled:opacity-60 sm:w-auto"
         >
           {status === "sending" ? "Sending…" : "Send message"}
         </button>
