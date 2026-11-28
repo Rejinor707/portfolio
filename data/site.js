@@ -10,8 +10,8 @@ export const profile = {
   email: "rejinor707@gmail.com",
   phone: "+91 8139063707",
   linkedin: "https://linkedin.com/in/rejin-o-r",
-  // TODO: set your GitHub username, e.g. "https://github.com/your-username"
-  github: "",
+
+  github: "https://github.com/Rejinor707",
   // TODO: put your photo in /public (e.g. public/profile.jpg) and set "/profile.jpg"
   photo: "",
   resume: "/Rejin_OR_Resume.pdf",
